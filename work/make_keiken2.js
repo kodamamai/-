@@ -85,7 +85,7 @@ function cols3(s, items, y, o = {}) {
   title(s, "フィジーとベトナムってどんな国？");
   const H = (t, c) => ({ text: t, options: { bold: true, color: K.cream, fill: { color: c }, fontSize: 17, align: "center" } });
   const L = (t) => ({ text: t, options: { bold: true, color: K.coral } });
-  const cmp = [[{ text: "", options: { fill: { color: K.bg } } }, H("フィジー", K.coral), H("ベトナム", K.plum)],
+  const cmp = [[{ text: "", options: { fill: { color: K.bg } } }, H("フィジー", "2A8BB3"), H("ベトナム", "C8323A")],
     [L("場所"), "南太平洋の島国（約330の島）", "東南アジア，インドシナ半島"],
     [L("首都"), "スバ", "ハノイ"],
     [L("人口"), "約90万人", "約1億人"],
@@ -101,11 +101,13 @@ function cols3(s, items, y, o = {}) {
 
   // 4 フィジー
   pres.addSection({ title: "フィジー" });
-  s = mk("フィジー", K.plum);
-  T(s, "高校留学　2019年5月〜2021年11月（約2年6か月）", { x: M, y: 0.7, w: 11, h: 0.5, fontSize: 18, color: K.pink });
-  T(s, "フィジー", { x: M, y: 1.7, w: 11, h: 1.6, fontSize: 88, bold: true, color: K.pink, valign: "middle" });
+  s = mk("フィジー", "2A8BB3");
+  s.addShape(pres.shapes.RECTANGLE, { objectName: "deco" + (++NID), x: 0, y: 6.75, w: W, h: 0.75, fill: { color: "F3DFAF" }, line: { color: "F3DFAF", width: 0 } });
+  T(s, "高校留学　2019年5月〜2021年11月（約2年6か月）", { x: M, y: 0.7, w: 11, h: 0.5, fontSize: 18, color: "D4EEF7" });
+  T(s, [{ text: "フィジー", options: { color: K.cream } }, { text: "  Bula!", options: { color: "FFE08A", fontFace: "Arial", fontSize: 54 } }],
+    { x: M, y: 1.7, w: 11.5, h: 1.6, fontSize: 88, bold: true, valign: "middle" });
   T(s, "「世界でいちばん幸せな国」と言われるフィジーで，\nその幸せとは何かを知りたかった。", { x: M, y: 3.7, w: 11.5, h: 1.4, fontSize: 26, bold: true, color: K.cream, lineSpacingMultiple: 1.45 });
-  T(s, "インド系のホストファミリーの家で暮らしながら，現地の高校に通った。\n初めてやったこと・知ったこと・感じたことは，「やったことリスト」に毎回書き留めた。", { x: M, y: 5.2, w: 11.8, h: 1.1, fontSize: 18, color: K.plumSoft, lineSpacingMultiple: 1.45 });
+  T(s, "インド系のホストファミリーの家で暮らしながら，現地の高校に通った。\n初めてやったこと・知ったこと・感じたことは，「やったことリスト」に毎回書き留めた。", { x: M, y: 5.2, w: 11.8, h: 1.1, fontSize: 18, color: "D4EEF7", lineSpacingMultiple: 1.45 });
   s.addNotes("高校生のとき，フィジーに約2年半留学しました。フィジーは「世界でいちばん幸せな国」と言われることがあり，その幸せとは何かを知りたいと思ったのが留学のきっかけです。インド系のホストファミリーの家で暮らしながら，現地の高校に通いました。そして，初めてやったこと，知ったこと，感じたことを「やったことリスト」に書き留めていました。");
 
   // 4a 幸せな国
@@ -255,7 +257,7 @@ function cols3(s, items, y, o = {}) {
   title(s, "くらべてみよう：フィジーとベトナムの文化");
   const H2 = (t, c) => ({ text: t, options: { bold: true, color: K.cream, fill: { color: c }, fontSize: 17, align: "center" } });
   const L2 = (t) => ({ text: t, options: { bold: true, color: K.coral } });
-  s.addTable([[{ text: "", options: { fill: { color: K.bg } } }, H2("フィジー", K.coral), H2("ベトナム", K.plum)],
+  s.addTable([[{ text: "", options: { fill: { color: K.bg } } }, H2("フィジー", "2A8BB3"), H2("ベトナム", "C8323A")],
     [L2("あいさつ"), "Bula!（ブラ）", "Xin chào（シンチャオ）"],
     [L2("分け合う文化"), "ケレケレ：持っている物を分け合う", "屋台：料理をたくさん頼んでシェア"],
     [L2("人との距離"), "会うとハグ，みんなで誕生日を祝う", "年齢で呼び方が変わる（Anh / Chị / Em）"],
