@@ -187,6 +187,21 @@ function cols3(s, items, y, o = {}) {
   });
   s.addNotes("ベトナムでは，9月に言葉の壁や授業の難しさでショックを受けましたが，「刺激的でこれからが楽しみ」と感じていました。10月には自分から聞くようになり，10月末のブンタウ旅行の頃には英語を話すのが楽しいと思えるようになりました。帰国するときには「やりきった」と感じ，フィジーでの後悔を晴らすことができました。");
 
+  // 10b 写真
+  s = mk("ベトナム");
+  title(s, "写真で見るベトナム");
+  const PH = process.env.PHOTOS || path.join(__dirname, "photos");
+  const pw = 3.5, ph = 2.33;
+  [["vn1.jpg", "留学生の仲間と"], ["vn2.jpg", "FPT大学で友達と"], ["vn3.jpg", "ホーチミン1区の貝料理の屋台"], ["vn4.jpg", "自宅でMovie night"]].forEach(([f, cap], i) => {
+    const x = M + (i % 2) * (pw + 0.25), y = 1.6 + Math.floor(i / 2) * (ph + 0.55);
+    s.addImage({ path: path.join(PH, f), x, y, w: pw, h: ph, altText: cap, rounding: false });
+    T(s, cap, { x, y: y + ph + 0.07, w: pw, h: 0.35, fontSize: 13, color: K.soft });
+  });
+  const tx = M + 2 * pw + 0.25 + 0.6;
+  T(s, "授業のあとも，留学生やベトナム人の友達といろいろな場所に出かけた。", { x: tx, y: 1.9, w: W - M - tx, h: 1.3, fontSize: 20, bold: true, lineSpacingMultiple: 1.45 });
+  T(s, "屋台飯，市場，メコン川ツアー，家でのMovie night。「刺激を求めにいく」を実行した3か月だった。", { x: tx, y: 3.85, w: W - M - tx, h: 1.8, fontSize: 17, color: K.soft, lineSpacingMultiple: 1.5 });
+  s.addNotes("これはベトナムでの写真です。授業のあとも，留学生やベトナム人の友達といろいろな場所に出かけました。ホーチミン1区の貝料理の屋台に行ったり，家で友達とMovie nightをしたりしました。「刺激を求めにいく」という目標を，実際に行動に移せた3か月でした。");
+
   // 11 英語とベトナム語
   s = mk("ベトナム");
   title(s, "英語で学んで，ベトナム語でつながる");
