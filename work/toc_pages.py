@@ -6,7 +6,7 @@ pages = subprocess.run(['pdftotext', '-layout', PDF, '-'], capture_output=True, 
 norm = lambda s: re.sub(r'\s+', '', s)
 npages = [norm(p) for p in pages]
 ps = list(re.finditer(r'<w:p[ >](?:(?!<w:p[ >]).)*?</w:p>', x, re.S))
-txt = lambda m: html.unescape(''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', m.group(0))))
+txt = lambda m: html.unescape(''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', re.sub(r'<w:r><w:tab/></w:r><w:r>(?:<w:rPr>.*?</w:rPr>)?<w:t[^>]*>\d+</w:t></w:r>', '', m.group(0)))))
 k0 = next(i for i, m in enumerate(ps) if txt(m) == '目次')
 toc = []
 for m in ps[k0 + 1:]:
