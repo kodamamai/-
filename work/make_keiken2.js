@@ -1,0 +1,232 @@
+// 海外経験発表（シンプル版）: node make_keiken2.js <出力.pptx>
+const path = require("path");
+const pptxgen = require(process.env.PPTXGEN || "pptxgenjs");
+const out = process.argv[2] || "海外経験発表.pptx";
+
+const FONT = "游ゴシック";
+const THEME = {
+  name: "Kokoa Simple", headFontFace: FONT, bodyFontFace: FONT,
+  colors: { dk1: "3F2A33", lt1: "FFFFFF", dk2: "5E4252", lt2: "FFF4F6",
+    accent1: "C9466A", accent2: "F4C6D2", accent3: "CFE9DF", accent4: "FFE0CC",
+    accent5: "E4DDF5", accent6: "7A6670", hlink: "C9466A", folHlink: "5E4252" },
+};
+const K = { bg: "FFF8F9", ink: "3F2A33", soft: "6E5A63", plum: "5E4252", coral: "C9466A",
+  pinkL: "FBE3EA", pink: "F4C6D2", mintL: "E3F3EC", peach: "FFE0CC", cream: "FFFFFF", plumSoft: "EBD9E1" };
+
+const pres = new pptxgen();
+pres.layout = "LAYOUT_WIDE";
+pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
+pres.author = "福井 心愛";
+pres.title = "私の海外経験　フィジーとベトナム";
+
+const W = 13.333, M = 0.8;
+const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, fontFace: FONT, color: K.ink, margin: 0, valign: "top" }, o));
+const block = (s, x, y, w, h, color) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color }, line: { color, width: 0 } });
+const circ = (s, x, y, d, color) => s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color }, line: { color, width: 0 } });
+const title = (s, text, color = K.ink) => T(s, text, { x: M, y: 0.6, w: W - 2 * M, h: 0.8, fontSize: 32, bold: true, color, valign: "middle" });
+const mk = (sec, bg = K.bg) => { const s = pres.addSlide({ sectionTitle: sec }); s.background = { color: bg }; return s; };
+// 3列（枠なし）
+function cols3(s, items, y, o = {}) {
+  const gap = 0.6, w = (W - 2 * M - 2 * gap) / 3;
+  items.forEach((it, i) => {
+    const x = M + i * (w + gap);
+    let yy = y;
+    if (it.num) { T(s, it.num, { x, y: yy, w: 1, h: 0.9, fontSize: 48, bold: true, color: o.accent || K.coral }); yy += 0.95; }
+    T(s, it.h, { x, y: yy, w, h: it.hh || 0.5, fontSize: 21, bold: true, color: o.accent || K.coral }); yy += (it.hh || 0.5) + 0.15;
+    T(s, it.b, { x, y: yy, w, h: 2.4, fontSize: 17, color: o.text || K.ink, lineSpacingMultiple: 1.45 });
+  });
+}
+
+(async () => {
+  pres.addSection({ title: "はじめに" });
+  // 1 表紙
+  let s = mk("はじめに");
+  circ(s, 9.0, 1.0, 5.4, K.pinkL);
+  T(s, "海外経験の発表", { x: M, y: 1.0, w: 6, h: 0.4, fontSize: 18, color: K.soft });
+  T(s, [{ text: "私の海外経験", options: { breakLine: true } }, { text: "フィジーとベトナム", options: { color: K.coral } }],
+    { x: M, y: 1.7, w: 10, h: 2.4, fontSize: 56, bold: true, lineSpacingMultiple: 1.15, valign: "middle" });
+  T(s, "「慣れる」から「楽しむ」へ", { x: M, y: 4.2, w: 8, h: 0.5, fontSize: 22, color: K.soft });
+  T(s, "福井　心愛", { x: M, y: 5.8, w: 5, h: 0.5, fontSize: 22, bold: true });
+  T(s, "文教大学 国際学部 国際観光学科", { x: M, y: 6.3, w: 6, h: 0.4, fontSize: 14, color: K.soft });
+  s.addNotes("今日は，私のフィジーとベトナムでの留学経験についてお話しします。");
+
+  // 2 自己紹介
+  s = mk("はじめに");
+  title(s, "自己紹介");
+  T(s, [{ text: "福井　心愛" }, { text: "　ふくい　ここあ", options: { fontSize: 20, color: K.soft, bold: false } }],
+    { x: M, y: 1.9, w: W - 2 * M, h: 0.9, fontSize: 40, bold: true, valign: "middle" });
+  [["所属", "文教大学 国際学部 国際観光学科　生田ゼミ"], ["性格", "好奇心旺盛！新しいことにワクワクするのが大好き"], ["海外経験", "カンボジア・フィジー・ベトナムで暮らした"]]
+    .forEach(([k, v], i) => {
+      const y = 3.3 + i * 0.85;
+      T(s, k, { x: M, y, w: 1.8, h: 0.5, fontSize: 19, bold: true, color: K.coral, valign: "middle" });
+      T(s, v, { x: M + 1.9, y, w: 9, h: 0.5, fontSize: 20, valign: "middle" });
+    });
+  s.addNotes("改めまして，国際観光学科生田ゼミの福井心愛です。好奇心が強く，新しいことにワクワクするのが大好きな性格です。これまでにカンボジア，フィジー，ベトナムの3つの国で暮らしてきました。");
+
+  // 3 3か国（タイムライン）
+  s = mk("はじめに");
+  title(s, "3つの国で暮らしてきました");
+  s.addShape(pres.shapes.LINE, { x: M, y: 2.9, w: W - 2 * M, h: 0, line: { color: K.pink, width: 3 } });
+  const cs = [["2014〜2015年", "カンボジア", "小学生のとき，両親の仕事で約1年。プノンペン日本人学校の一期生。"],
+    ["2019〜2021年", "フィジー", "高校留学で約2年6か月。インド系のホストファミリーと暮らした。コロナ禍も経験。"],
+    ["2023年", "ベトナム", "大学2年のとき，協定校のFPT大学に約3か月。一人暮らしで自炊。"]];
+  const cw = (W - 2 * M - 1.2) / 3;
+  cs.forEach(([y_, c, d], i) => {
+    const x = M + i * (cw + 0.6);
+    T(s, y_, { x, y: 2.25, w: cw, h: 0.45, fontSize: 17, bold: true, color: K.coral });
+    circ(s, x, 2.77, 0.26, K.coral);
+    T(s, c, { x, y: 3.35, w: cw, h: 0.7, fontSize: 30, bold: true });
+    T(s, d, { x, y: 4.15, w: cw - 0.2, h: 2.0, fontSize: 17, color: K.soft, lineSpacingMultiple: 1.45 });
+  });
+  s.addNotes("小学生のときのカンボジアでの生活をきっかけに海外に興味を持ち，高校ではフィジー，大学ではベトナムに留学しました。");
+
+  // 4 フィジー 144
+  pres.addSection({ title: "フィジー" });
+  s = mk("フィジー", K.plum);
+  T(s, "フィジー　2019年5月〜2021年11月", { x: M, y: 0.7, w: 9, h: 0.5, fontSize: 18, color: K.pink });
+  T(s, "144", { x: M, y: 1.8, w: 5.2, h: 2.5, fontSize: 150, bold: true, color: K.pink, valign: "middle" });
+  T(s, "個の「初めて」を記録した", { x: M, y: 4.3, w: 5.6, h: 0.6, fontSize: 24, bold: true, color: K.cream });
+  T(s, "「世界でいちばん幸せな国」と言われるフィジーで，その幸せとは何かを知りたかった。", { x: 6.8, y: 2.2, w: 5.7, h: 1.3, fontSize: 21, color: K.cream, lineSpacingMultiple: 1.45 });
+  T(s, "初めてやったこと・知ったこと・感じたことを，「やったことリスト」に書き続けた。", { x: 6.8, y: 4.1, w: 5.7, h: 1.3, fontSize: 18, color: K.plumSoft, lineSpacingMultiple: 1.45 });
+  s.addNotes("高校生のとき，フィジーに約2年半留学しました。留学中，初めてやったこと，知ったこと，感じたことを「やったことリスト」に記録していて，その数は全部で144項目になりました。");
+
+  // 5 内訳グラフ
+  s = mk("フィジー");
+  title(s, "いちばん多かったのは「食」と「生活環境」");
+  const cats = ["食", "生活環境", "学校", "行事・宗教", "人間関係", "遊び・挑戦", "健康・安全", "コロナ禍", "気づき・価値観", "言葉"];
+  const vals = [32, 27, 17, 17, 12, 9, 9, 8, 7, 6];
+  s.addChart(pres.charts.BAR, [{ name: "件数", labels: cats.slice().reverse(), values: vals.slice().reverse() }], {
+    x: M - 0.1, y: 1.6, w: 8.4, h: 5.4, barDir: "bar", barGapWidthPct: 45,
+    chartColors: vals.slice().reverse().map(v => v >= 27 ? K.coral : K.pink), varyColors: true,
+    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: K.ink, dataLabelFontFace: "+mn-lt",
+    catAxisLabelColor: K.ink, catAxisLabelFontSize: 13, catAxisLabelFontFace: "+mn-lt", catAxisLineShow: false,
+    valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, valAxisMaxVal: 36,
+  });
+  T(s, "約4割", { x: 9.6, y: 2.3, w: 3, h: 0.9, fontSize: 44, bold: true, color: K.coral });
+  T(s, "「食」と「生活環境」で59件。手で食べるカレー，冷たい水のシャワー，停電や断水など，毎日の暮らしの中の「初めて」がいちばん多かった。", { x: 9.6, y: 3.3, w: 2.95, h: 2.8, fontSize: 15, color: K.soft, lineSpacingMultiple: 1.45 });
+  s.addNotes("144項目を種類ごとに分けると，食が32件，生活環境が27件で，この2つで全体の約4割になります。");
+
+  // 6 ケレケレ
+  s = mk("フィジー");
+  title(s, "フィジーの「ケレケレ」文化");
+  T(s, "Kerekere", { x: M, y: 1.8, w: 5.5, h: 0.9, fontSize: 44, bold: true, color: K.coral, fontFace: "Arial" });
+  T(s, "フィジー語で「お願い」という意味。家族や仲間に頼まれたら，持っている物を分け合うのが当たり前という習慣。", { x: M, y: 2.8, w: 5.4, h: 1.8, fontSize: 18, color: K.soft, lineSpacingMultiple: 1.5 });
+  block(s, 6.9, 1.8, W - M - 6.9, 3.0, K.pinkL);
+  T(s, "2021年7月ごろ", { x: 7.3, y: 2.1, w: 4, h: 0.4, fontSize: 15, bold: true, color: K.coral });
+  T(s, "ホストファミリーに体重計を使われた", { x: 7.3, y: 2.55, w: 5.0, h: 0.5, fontSize: 20, bold: true });
+  T(s, "嫌な気持ちにはならず，「必要なものを共有する心」だと感じて，受け入れることができた。", { x: 7.3, y: 3.2, w: 4.9, h: 1.4, fontSize: 17, color: K.soft, lineSpacingMultiple: 1.45 });
+  T(s, [{ text: "物は「みんなのもの」。そんな姿を見て，" }, { text: "「本当の幸せとは何か」", options: { bold: true, color: K.coral } }, { text: "を考えるようになった。" }],
+    { x: M, y: 5.5, w: W - 2 * M, h: 0.8, fontSize: 20, valign: "middle" });
+  s.addNotes("フィジーには「ケレケレ」という文化があります。ケレケレはフィジー語で「お願い」という意味で，家族や仲間に頼まれたら，持っている物を分け合うのが当たり前という習慣です。私も2021年7月ごろ，ホストファミリーに体重計を使われたことがありましたが，嫌な気持ちにはならず，必要なものを共有する心だと感じました。物をみんなで分け合う姿から，本当の幸せとは何かを考えるようになりました。");
+
+  // 7 変わりにくい違い
+  s = mk("フィジー");
+  title(s, "楽しめなかったこともある");
+  cols3(s, [
+    { h: "人からの敵意", b: "ヒンディー語で悪口を言われる，中指を立てられる，バスの外から唾をかけられる" },
+    { h: "安全・健康", b: "犬に噛まれる，カンピロバクターになる，かばんをとられそうになる，ロックダウン" },
+    { h: "衛生・住環境", b: "ネズミとの生活。慣れはしたけど，最後まで嫌だった" }], 1.9);
+  block(s, M, 5.2, W - 2 * M, 1.3, K.mintL);
+  T(s, [{ text: "でも，手で食べる・お祈り・肉を食べない期間などの" }, { text: "「習慣の違い」", options: { bold: true, color: K.coral } }, { text: "は，多くが楽しい発見に変わった。" }],
+    { x: M + 0.4, y: 5.2, w: W - 2 * M - 0.8, h: 1.3, fontSize: 19, valign: "middle" });
+  s.addNotes("一方で，楽しめなかったこともありました。人からの敵意，安全や健康に関わること，そしてネズミとの生活のような衛生面の違いです。ネズミとの生活には慣れましたが，最後まで嫌なままでした。ただ，習慣の違いは多くが楽しい発見に変わっていました。");
+
+  // 8 後悔
+  s = mk("フィジー", K.peach);
+  T(s, "フィジーから帰るときに思ったこと", { x: M, y: 1.0, w: 10, h: 0.5, fontSize: 20, color: K.soft });
+  T(s, "「もっと異文化を楽しんで，\n受け入れていたら」", { x: M, y: 1.8, w: 11.5, h: 2.5, fontSize: 48, bold: true, lineSpacingMultiple: 1.25, valign: "middle" });
+  T(s, "生活には慣れた。でも，楽しめたとは言い切れなかった。\nこの気持ちが，ベトナム留学の目標になった。", { x: M, y: 4.7, w: 11.5, h: 1.4, fontSize: 22, lineSpacingMultiple: 1.5 });
+  s.addNotes("144項目もの「初めて」を経験して，現地の生活には慣れました。それでも帰国するとき，「もっと異文化を楽しんで，受け入れていたら」という後悔が残りました。この気持ちが，ベトナム留学の目標になりました。");
+
+  // 9 ベトナム目標
+  pres.addSection({ title: "ベトナム" });
+  s = mk("ベトナム");
+  title(s, "ベトナムでの目標：「現地のものを受け入れる，楽しむ」");
+  T(s, "FPT大学（ホーチミン）　2023年8月31日〜12月11日　／　意識した7つのこと", { x: M, y: 1.45, w: W - 2 * M, h: 0.45, fontSize: 16, color: K.soft });
+  const goals = ["深く考えずに挑戦する", "たくさん笑う", "自分からどんどん受け入れる", "わからないことは聞く", "とりあえずやってみる", "刺激を求めにいく", "最低限のベトナム語を話せるようになる"];
+  const gw = (W - 2 * M - 0.8) / 2;
+  goals.forEach((g, i) => {
+    const x = M + (i % 2) * (gw + 0.8), y = 2.4 + Math.floor(i / 2) * 1.0;
+    T(s, String(i + 1), { x, y, w: 0.6, h: 0.7, fontSize: 30, bold: true, color: K.coral, valign: "middle" });
+    T(s, g, { x: x + 0.7, y, w: gw - 0.7, h: 0.7, fontSize: 21, valign: "middle" });
+  });
+  s.addNotes("大学2年生のとき，ホーチミンのFPT大学に約3か月留学しました。フィジーでの後悔から，最初から「現地のものを受け入れる，楽しむ」ことを目標にして，この7つを意識して過ごしました。");
+
+  // 10 3か月
+  s = mk("ベトナム");
+  title(s, "ベトナムでの3か月");
+  const tl = [["8月31日", "到着。フィジーでの後悔を晴らそうと決めていて，ワクワクした"],
+    ["9月", "留学生の英語が聞き取れず，ITの授業も難しい。でも「刺激的でこれからが楽しみ」"],
+    ["10月", "グループプレゼンで自分から役割を聞くように。初めてバスで帰宅し，自炊も始めた"],
+    ["10月末", "ブンタウ旅行。英語力の成長を感じて，「英語を喋るのが楽しい」と思えた"],
+    ["11月", "市場を1人で回る，屋台飯，メコン川ツアー。「うまくいかないのは当たり前」"],
+    ["12月11日", "帰国。寂しさと「やりきった」気持ち。フィジーでの後悔を晴らせた"]];
+  tl.forEach(([d, what], i) => {
+    const y = 1.75 + i * 0.85;
+    if (i > 0) s.addShape(pres.shapes.LINE, { x: M, y: y - 0.06, w: W - 2 * M, h: 0, line: { color: K.pinkL, width: 1.5 } });
+    T(s, d, { x: M, y, w: 1.6, h: 0.7, fontSize: 18, bold: true, color: K.coral, valign: "middle" });
+    T(s, what, { x: M + 1.8, y, w: W - 2 * M - 1.8, h: 0.7, fontSize: 18, valign: "middle" });
+  });
+  s.addNotes("ベトナムでは，9月に言葉の壁や授業の難しさでショックを受けましたが，「刺激的でこれからが楽しみ」と感じていました。10月には自分から聞くようになり，10月末のブンタウ旅行の頃には英語を話すのが楽しいと思えるようになりました。帰国するときには「やりきった」と感じ，フィジーでの後悔を晴らすことができました。");
+
+  // 11 英語とベトナム語
+  s = mk("ベトナム");
+  title(s, "英語で学んで，ベトナム語でつながる");
+  T(s, "FPT大学の英語", { x: M, y: 1.7, w: 5, h: 0.5, fontSize: 21, bold: true, color: K.coral });
+  T(s, [{ text: "授業も毎週のプレゼンも，すべて英語", options: { bullet: true, breakLine: true } },
+        { text: "フランス・ベルギー・ドイツ・台湾などの留学生と一緒", options: { bullet: true, breakLine: true } },
+        { text: "フランス人のアクセントが聞き取れず，最初は会話につまった", options: { bullet: true, breakLine: true } },
+        { text: "「わからなかったら聞く」と決めてから，英語を話すのが楽しくなった", options: { bullet: true } }],
+    { x: M, y: 2.35, w: 5.3, h: 4.2, fontSize: 17, paraSpaceAfter: 12, lineSpacingMultiple: 1.3 });
+  const vx = 6.8, vw = W - M - vx;
+  T(s, "覚えたベトナム語", { x: vx, y: 1.7, w: 5, h: 0.5, fontSize: 21, bold: true, color: K.coral });
+  const hdr = (t) => ({ text: t, options: { bold: true, color: K.soft, fontSize: 13 } });
+  const rows = [[hdr("ベトナム語"), hdr("読み"), hdr("意味")],
+    ["Xin chào", "シン チャオ", "こんにちは"], ["Cảm ơn", "カム オン", "ありがとう"], ["Ngon quá!", "ンゴン クァ", "おいしい！"],
+    ["Bao nhiêu?", "バオ ニェウ", "いくら？"], ["Một, hai, ba, dô!", "モッ ハイ バー ヨー", "乾杯！"]]
+    .map((r, i) => i === 0 ? r : [{ text: r[0], options: { bold: true, color: K.coral, fontFace: "Arial" } }, { text: r[1], options: { color: K.soft } }, r[2]]);
+  s.addTable(rows, { x: vx, y: 2.35, w: vw, colW: [2.15, 2.25, vw - 4.4], fontFace: FONT, fontSize: 15, color: K.ink, rowH: 0.55, valign: "middle",
+    border: { type: "solid", pt: 1, color: K.pink }, fill: { color: K.bg } });
+  T(s, "「Một, hai, ba, dô!」は「1・2・3，飲もう！」という乾杯の掛け声。ベトナム語は声の高さで意味が変わるので，発音を何回も聞いて練習した。", { x: vx, y: 5.85, w: vw, h: 0.8, fontSize: 13, color: K.soft, lineSpacingMultiple: 1.35 });
+  s.addNotes("ベトナムのFPT大学では，授業も毎週のプレゼンもすべて英語でした。最初はフランス人の英語のアクセントが聞き取れず，会話につまりました。でも「わからなかったら聞く」と決めてからは，英語を話すのが楽しくなりました。また，ベトナム語で挨拶やお礼を言えるように，発音を何回も聞いて練習しました。");
+
+  // 12 心に残った場面
+  s = mk("ベトナム", K.plum);
+  title(s, "心に残っている場面", K.cream);
+  cols3(s, [
+    { h: "サービスエリアのお店", b: "一度はあきらめたお店。現地の学生が後押しして，一緒にお店まで行ってくれた。" },
+    { h: "バスの中で", b: "お年寄りや妊婦さんにすぐ席を譲る姿に，相手を思いやる心を感じた。" },
+    { h: "大家さんとの別れ", b: "覚えたベトナム語で挨拶すると，泣きそうな顔で見えなくなるまで見送ってくれた。" }], 2.2, { accent: K.pink, text: K.cream });
+  s.addNotes("ベトナムで印象に残っているのは，人とのつながりです。帰国前，大家さんに3か月で覚えたベトナム語で挨拶すると，泣きそうな顔で見えなくなるまで見送ってくれて，言葉でつながる楽しさを感じました。");
+
+  // 13 学んだこと
+  pres.addSection({ title: "まとめ" });
+  s = mk("まとめ");
+  title(s, "2つの国で学んだこと");
+  cols3(s, [
+    { num: "1", h: "小さな「初めて」から始める", hh: 0.9, b: "一度に全部ではなく，「一つだけ試す」の積み重ねで，戸惑いが楽しさに変わった" },
+    { num: "2", h: "人とのつながりに助けられる", hh: 0.9, b: "一人ではあきらめたことも，現地の人の後押しで挑戦できた" },
+    { num: "3", h: "うまくいかなかったことも次の力になる", hh: 0.9, b: "苦手なことは無理せず距離を取る。フィジーでの後悔は，ベトナムでの目標になった" }], 1.8);
+  s.addNotes("2つの国での経験から，3つのことを学びました。1つ目は小さな「初めて」から始めること，2つ目は人とのつながりに助けられること，3つ目はうまくいかなかったことも次の力になることです。");
+
+  // 14 伝えたいこと
+  s = mk("まとめ", K.plum);
+  T(s, "いちばん伝えたいこと", { x: M, y: 0.9, w: 8, h: 0.5, fontSize: 20, color: K.pink });
+  T(s, [{ text: "異文化を楽しめるかどうかは，", options: { breakLine: true } }, { text: "性格や運ではなく，", options: { breakLine: true } },
+        { text: "意識と小さな行動", options: { color: K.pink } }, { text: "で変えていける。" }],
+    { x: M, y: 1.6, w: 11.5, h: 3.0, fontSize: 40, bold: true, color: K.cream, lineSpacingMultiple: 1.3, valign: "middle" });
+  T(s, "慣れることはゴールじゃない。その先に，違いを自分から楽しむ段階がある。\nこれは，日本の毎日の中での「常識の違い」にも使えると思う。", { x: M, y: 4.9, w: 11.5, h: 1.4, fontSize: 19, color: K.plumSoft, lineSpacingMultiple: 1.5 });
+  s.addNotes("私がいちばん伝えたいのは，異文化を楽しめるかどうかは，性格や運だけで決まるものではなく，自分の意識と小さな行動で変えていけるということです。つらい出来事そのものを好きになる必要はありません。でも，そこから何を学び，次にどう生かすかを自分で選ぶことで，どんな経験も意味のあるものに変えていけると考えています。");
+
+  // 15 おわり
+  s = mk("まとめ");
+  circ(s, 10.0, 2.2, 4.6, K.pinkL);
+  T(s, "ありがとうございました", { x: M, y: 2.3, w: 10, h: 1.4, fontSize: 52, bold: true, valign: "middle" });
+  T(s, "福井　心愛", { x: M, y: 4.1, w: 6, h: 0.5, fontSize: 22, color: K.soft });
+  s.addNotes("ご清聴ありがとうございました。質問があれば，ぜひ聞いてください。");
+
+  await pres.writeFile({ fileName: out });
+  const skill = process.env.PPTX_SKILL;
+  if (skill) { const { applyTheme } = require(path.join(skill, "scripts/apply_theme.js")); await applyTheme(out, THEME); }
+  console.log("wrote", out);
+})();
