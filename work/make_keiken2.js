@@ -23,8 +23,17 @@ const W = 13.333, M = 0.8;
 let TID = 0;
 const T = (s, text, o) => s.addText(text, Object.assign({ objectName: "txt" + (++TID), isTextBox: true, fontFace: FONT, color: K.ink, margin: 0, valign: "top" }, o));
 let NID = 0;
-const block = (s, x, y, w, h, color) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { objectName: "deco" + (++NID), x, y, w, h, rectRadius: 0.12, fill: { color }, line: { color, width: 0 } });
-const circ = (s, x, y, d, color) => s.addShape(pres.shapes.OVAL, { objectName: "deco" + (++NID), x, y, w: d, h: d, fill: { color }, line: { color, width: 0 } });
+const { execFileSync } = require("child_process");
+const SHP = process.env.SHAPES || path.join(require("os").tmpdir(), "keiken_shapes");
+require("fs").mkdirSync(SHP, { recursive: true });
+// 図形はPNG画像として貼る（iPhoneのプレビューで図形が別スライドに出る問題の回避）
+const shapeImg = (s, kind, x, y, w, h, color) => {
+  const f = path.join(SHP, `${kind}_${w.toFixed(3)}_${h.toFixed(3)}_${color}.png`);
+  if (!require("fs").existsSync(f)) execFileSync("python3", [path.join(__dirname, "shape_png.py"), kind, String(w), String(h), color, f]);
+  s.addImage({ objectName: "deco" + (++NID), path: f, x, y, w, h });
+};
+const block = (s, x, y, w, h, color) => shapeImg(s, "round", x, y, w, h, color);
+const circ = (s, x, y, d, color) => shapeImg(s, "oval", x, y, d, d, color);
 const title = (s, text, color = K.ink) => T(s, text, { x: M, y: 0.6, w: W - 2 * M, h: 0.8, fontSize: 32, bold: true, color, valign: "middle" });
 const mk = (sec, bg = K.bg) => { const s = pres.addSlide({ sectionTitle: sec }); s.background = { color: bg }; return s; };
 // 3列（枠なし）
@@ -66,7 +75,7 @@ function cols3(s, items, y, o = {}) {
   // 3 3か国（タイムライン）
   s = mk("はじめに");
   title(s, "3つの国で暮らしてきました");
-  s.addShape(pres.shapes.LINE, { objectName: "deco" + (++NID), x: M, y: 2.9, w: W - 2 * M, h: 0, line: { color: K.pink, width: 3 } });
+  shapeImg(s, "rect", M, 2.885, W - 2 * M, 0.04, K.pink);
   const cs = [["2014〜2015年", "カンボジア", "小学生のとき，両親の仕事で約1年。プノンペン日本人学校の一期生。"],
     ["2019〜2021年", "フィジー", "高校留学で約2年6か月。インド系のホストファミリーと暮らした。コロナ禍も経験。"],
     ["2023年", "ベトナム", "大学2年のとき，協定校のFPT大学に約3か月。一人暮らしで自炊。"]];
@@ -102,7 +111,7 @@ function cols3(s, items, y, o = {}) {
   // 4 フィジー
   pres.addSection({ title: "フィジー" });
   s = mk("フィジー", "2A8BB3");
-  s.addShape(pres.shapes.RECTANGLE, { objectName: "deco" + (++NID), x: 0, y: 6.75, w: W, h: 0.75, fill: { color: "F3DFAF" }, line: { color: "F3DFAF", width: 0 } });
+  shapeImg(s, "rect", 0, 6.75, W, 0.75, "F3DFAF");
   T(s, "高校留学　2019年5月〜2021年11月（約2年6か月）", { x: M, y: 0.7, w: 11, h: 0.5, fontSize: 18, color: "D4EEF7" });
   T(s, [{ text: "フィジー", options: { color: K.cream } }, { text: "  Bula!", options: { color: "FFE08A", fontFace: "Arial", fontSize: 54 } }],
     { x: M, y: 1.7, w: 11.5, h: 1.6, fontSize: 88, bold: true, valign: "middle" });
