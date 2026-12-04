@@ -66,15 +66,13 @@ function cards3(s, items, y, h, dark = false) {
   s = mk("はじめに", K.bg2);
   dot(s, 11.6, 5.6, 2.4, K.mint, 20);
   eyebrow(s, "自己紹介");
-  dot(s, M + 0.2, 1.9, 3.6, K.pink); dot(s, M + 2.9, 1.95, 0.9, K.peach);
-  T(s, "心愛", { x: M + 0.2, y: 1.9, w: 3.6, h: 3.6, fontSize: 66, bold: true, color: K.cream, align: "center", valign: "middle" });
-  const px = 5.2;
+  const px = M;
   T(s, [{ text: "福井　心愛", options: {} }, { text: "（ふくい　ここあ）", options: { fontSize: 20, color: K.soft, bold: false } }],
-    { x: px, y: 1.55, w: W - px - M, h: 0.8, fontSize: 36, bold: true, valign: "middle" });
+    { x: px, y: 1.6, w: W - px - M, h: 0.9, fontSize: 44, bold: true, valign: "middle" });
   [["所属", "文教大学 国際学部 国際観光学科　生田ゼミ", K.mint],
    ["性格", "好奇心旺盛！新しいことにワクワクするのが大好き", K.pink],
    ["海外経験", "カンボジア・フィジー・ベトナムで暮らした", K.lav]].forEach(([k, v, c], i) => {
-    const y = 2.9 + i * 1.05;
+    const y = 3.2 + i * 1.05;
     pill(s, k, px, y + 0.04, 1.7, c);
     T(s, v, { x: px + 1.95, y, w: W - px - 1.95 - M, h: 0.5, fontSize: 19, valign: "middle" });
   });
@@ -116,15 +114,6 @@ function cards3(s, items, y, h, dark = false) {
   T(s, "約4割", { x: 9.6, y: 2.7, w: 2.8, h: 0.9, fontSize: 40, bold: true, color: K.coral });
   T(s, "「食」と「生活環境」で59件。手で食べるカレー，冷水シャワー，停電や断水など，毎日の暮らしの「初めて」がいちばん多かった。", { x: 9.6, y: 3.65, w: 2.75, h: 2.2, fontSize: 14, color: K.soft, lineSpacingMultiple: 1.35 });
   s.addNotes("144項目を種類ごとに分けると，食が32件，生活環境が27件で，この2つで全体の約4割になります。");
-
-  // 8 転換
-  s = mk("フィジー", K.bg2);
-  eyebrow(s, "戸惑いが楽しさに変わった経験"); title(s, "「何とかなるマインド」への切り替え");
-  cards3(s, [
-    { pill: "食", pc: K.peach, h: "手で食べるカレー", b: "三食カレーで飽きそうに。ホストファミリーにスパイスの効能を教わり，「試してみるもの」に変わった。最後は「フォークより手のほうが簡単」。" },
-    { pill: "行事", pc: K.pink, h: "インド系の結婚式", b: "ホームシックで部屋の扉を閉めていた頃。「こんな経験は二度とないかも」と感じ，「今しかできない経験をしよう」と思えた。" },
-    { pill: "食", pc: K.peach, h: "羊の解体", b: "飼っていた羊が目の前で解体された。怖かったが興味がわき，食べてみると美味しかった。" }], 2.2, 4.5);
-  s.addNotes("フィジーでは，最初は戸惑ったことも，見方を変えることで楽しさに変わっていきました。変わったのは出来事そのものではなく，私がその出来事をどう意味づけるかでした。");
 
   // 8b ケレケレ
   s = mk("フィジー");
