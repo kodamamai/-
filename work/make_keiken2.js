@@ -20,7 +20,8 @@ pres.author = "福井 心愛";
 pres.title = "フィジーとベトナムでの海外経験について";
 
 const W = 13.333, M = 0.8;
-const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, fontFace: FONT, color: K.ink, margin: 0, valign: "top" }, o));
+let TID = 0;
+const T = (s, text, o) => s.addText(text, Object.assign({ objectName: "txt" + (++TID), isTextBox: true, fontFace: FONT, color: K.ink, margin: 0, valign: "top" }, o));
 let NID = 0;
 const block = (s, x, y, w, h, color) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { objectName: "deco" + (++NID), x, y, w, h, rectRadius: 0.12, fill: { color }, line: { color, width: 0 } });
 const circ = (s, x, y, d, color) => s.addShape(pres.shapes.OVAL, { objectName: "deco" + (++NID), x, y, w: d, h: d, fill: { color }, line: { color, width: 0 } });
@@ -93,7 +94,7 @@ function cols3(s, items, y, o = {}) {
     [L("宗教"), "キリスト教，ヒンドゥー教，イスラム教", "仏教が多い"],
     [L("お金"), "フィジー・ドル", "ドン"],
     [L("日本との時差"), "＋3時間", "−2時間"]];
-  s.addTable(cmp, { x: M, y: 1.6, w: W - 2 * M, colW: [2.2, (W - 2 * M - 2.2) / 2, (W - 2 * M - 2.2) / 2], fontFace: FONT, fontSize: 16, color: K.ink,
+  s.addTable(cmp, { objectName: "tblCountry", x: M, y: 1.6, w: W - 2 * M, colW: [2.2, (W - 2 * M - 2.2) / 2, (W - 2 * M - 2.2) / 2], fontFace: FONT, fontSize: 16, color: K.ink,
     rowH: 0.52, valign: "middle", border: { type: "solid", pt: 1, color: K.pink }, fill: { color: K.cream }, margin: 0.08 });
   T(s, "数字はおおよそ。外務省「国・地域」情報などをもとに作成", { x: M, y: 6.45, w: W - 2 * M, h: 0.4, fontSize: 12, color: K.soft });
   s.addNotes("まず，フィジーとベトナムがどんな国かを紹介します。フィジーは南太平洋にある約330の島からなる国で，人口は約90万人，広さは四国くらいです。言葉は英語・フィジー語・ヒンディー語が使われています。ベトナムは東南アジアの国で，人口は約1億人，広さは日本の約9割です。言葉はベトナム語で，仏教の人が多いです。日本との時差は，フィジーが3時間早く，ベトナムは2時間遅いです。同じ「海外」でも，大きさも言葉も宗教も全然違う2つの国でした。");
@@ -260,7 +261,7 @@ function cols3(s, items, y, o = {}) {
     [L2("人との距離"), "会うとハグ，みんなで誕生日を祝う", "年齢で呼び方が変わる（Anh / Chị / Em）"],
     [L2("ご飯の食べ方"), "インド系の家庭では手で食べる", "お箸で食べる，歩道の低いイスで食べる"],
     [L2("大きなお祭り"), "ディワリ，クリスマス", "テト（旧正月）"]],
-    { x: M, y: 1.6, w: W - 2 * M, colW: [2.3, (W - 2 * M - 2.3) / 2, (W - 2 * M - 2.3) / 2], fontFace: FONT, fontSize: 16, color: K.ink,
+    { objectName: "tblCulture", x: M, y: 1.6, w: W - 2 * M, colW: [2.3, (W - 2 * M - 2.3) / 2, (W - 2 * M - 2.3) / 2], fontFace: FONT, fontSize: 16, color: K.ink,
       rowH: 0.7, valign: "middle", border: { type: "solid", pt: 1, color: K.pink }, fill: { color: K.cream }, margin: 0.1 });
   T(s, "国も言葉も違うけれど，どちらも「人とのつながり」を大切にしていた。", { x: M, y: 6.1, w: W - 2 * M, h: 0.6, fontSize: 19, bold: true, valign: "middle" });
   s.addNotes("ここで，フィジーとベトナムの文化をくらべてみます。あいさつは，フィジーでは「ブラ」，ベトナムでは「シンチャオ」です。分け合う文化として，フィジーにはケレケレがあり，ベトナムでは屋台で料理をたくさん頼んでみんなでシェアします。人との距離では，フィジーでは会うとハグをしたり，みんなで誕生日を祝ったりします。ベトナムでは年齢によって呼び方が変わります。食べ方は，インド系のホストファミリーの家では手で食べましたが，ベトナムではお箸で食べます。大きなお祭りは，フィジーではディワリやクリスマス，ベトナムではテトという旧正月です。国も言葉も違いますが，どちらも人とのつながりを大切にしていると感じました。");
@@ -272,7 +273,7 @@ function cols3(s, items, y, o = {}) {
   const pw = 3.5, ph = 2.33;
   [["vn1.jpg", "留学生の仲間と"], ["vn2.jpg", "FPT大学で友達と"], ["vn3.jpg", "ホーチミン1区の貝料理の屋台"], ["vn4.jpg", "自宅でMovie night"]].forEach(([f, cap], i) => {
     const x = M + (i % 2) * (pw + 0.25), y = 1.6 + Math.floor(i / 2) * (ph + 0.55);
-    s.addImage({ path: path.join(PH, f), x, y, w: pw, h: ph, altText: cap, rounding: false });
+    s.addImage({ objectName: "photo" + i, path: path.join(PH, f), x, y, w: pw, h: ph, altText: cap, rounding: false });
     T(s, cap, { x, y: y + ph + 0.07, w: pw, h: 0.35, fontSize: 13, color: K.soft });
   });
   const tx = M + 2 * pw + 0.25 + 0.6;
@@ -296,7 +297,7 @@ function cols3(s, items, y, o = {}) {
     ["Xin chào", "シン チャオ", "こんにちは"], ["Cảm ơn", "カム オン", "ありがとう"], ["Ngon quá!", "ンゴン クァ", "おいしい！"],
     ["Bao nhiêu?", "バオ ニェウ", "いくら？"], ["Một, hai, ba, dô!", "モッ ハイ バー ヨー", "乾杯！"]]
     .map((r, i) => i === 0 ? r : [{ text: r[0], options: { bold: true, color: K.coral, fontFace: "Arial" } }, { text: r[1], options: { color: K.soft } }, r[2]]);
-  s.addTable(rows, { x: vx, y: 2.35, w: vw, colW: [2.15, 2.25, vw - 4.4], fontFace: FONT, fontSize: 15, color: K.ink, rowH: 0.55, valign: "middle",
+  s.addTable(rows, { objectName: "tblViet", x: vx, y: 2.35, w: vw, colW: [2.15, 2.25, vw - 4.4], fontFace: FONT, fontSize: 15, color: K.ink, rowH: 0.55, valign: "middle",
     border: { type: "solid", pt: 1, color: K.pink }, fill: { color: K.bg } });
   T(s, "「Một, hai, ba, dô!」は「1・2・3，飲もう！」という乾杯の掛け声。ベトナム語は声の高さで意味が変わるので，発音を何回も聞いて練習した。", { x: vx, y: 5.85, w: vw, h: 0.8, fontSize: 13, color: K.soft, lineSpacingMultiple: 1.35 });
   s.addNotes("ベトナムのFPT大学では，授業も毎週のプレゼンもすべて英語でした。最初はフランス人の英語のアクセントが聞き取れず，会話につまりました。でも「わからなかったら聞く」と決めてからは，英語を話すのが楽しくなりました。また，ベトナム語で挨拶やお礼を言えるように，発音を何回も聞いて練習しました。");
