@@ -17,7 +17,7 @@ const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
 pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
 pres.author = "福井 心愛";
-pres.title = "私の海外経験　フィジーとベトナム";
+pres.title = "フィジーとベトナムでの海外経験について";
 
 const W = 13.333, M = 0.8;
 const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, fontFace: FONT, color: K.ink, margin: 0, valign: "top" }, o));
@@ -42,9 +42,8 @@ function cols3(s, items, y, o = {}) {
   pres.addSection({ title: "はじめに" });
   // 1 表紙
   let s = mk("はじめに");
-  circ(s, 9.0, 1.0, 5.4, K.pinkL);
-  T(s, "海外経験の発表", { x: M, y: 1.0, w: 6, h: 0.4, fontSize: 18, color: K.soft });
-  T(s, [{ text: "私の海外経験", options: { breakLine: true } }, { text: "フィジーとベトナム", options: { color: K.coral } }],
+  circ(s, 9.7, 1.0, 5.4, K.pinkL);
+  T(s, [{ text: "フィジー", options: { color: K.coral } }, { text: "と" }, { text: "ベトナム", options: { color: K.coral } }, { text: "での", options: { breakLine: true } }, { text: "海外経験について" }],
     { x: M, y: 1.7, w: 10, h: 2.4, fontSize: 56, bold: true, lineSpacingMultiple: 1.15, valign: "middle" });
   T(s, "福井　心愛", { x: M, y: 5.8, w: 5, h: 0.5, fontSize: 22, bold: true });
   T(s, "文教大学 国際学部 国際観光学科", { x: M, y: 6.3, w: 6, h: 0.4, fontSize: 14, color: K.soft });
@@ -108,21 +107,27 @@ function cols3(s, items, y, o = {}) {
     { x: M, y: 5.55, w: W - 2 * M, h: 1.1, fontSize: 18, lineSpacingMultiple: 1.45, valign: "middle" });
   s.addNotes("フィジーには，もともとフィジーに住んできたフィジー系の人たちと，インドから移り住んだ人たちの子孫であるインド系の人たちがいます。フィジー系の人はキリスト教の人が多く，フィジー語を話します。インド系の人はヒンドゥー教やイスラム教の人が多く，ヒンディー語を話します。私のホストファミリーはインド系だったので，毎日カレーを食べたり，サリーを着たり，ディワリというお祭りを一緒に過ごしたりしました。宗教も言葉も違う人たちが一つの国でお互いを尊重し合う姿から，違いを認めることの大切さを学びました。");
 
-  // 5 内訳グラフ
+  // 5 食の初めて
   s = mk("フィジー");
-  title(s, "いちばん多かったのは「食」と「生活環境」");
-  const cats = ["食", "生活環境", "学校", "行事・宗教", "人間関係", "遊び・挑戦", "健康・安全", "コロナ禍", "気づき・価値観", "言葉"];
-  const vals = [32, 27, 17, 17, 12, 9, 9, 8, 7, 6];
-  s.addChart(pres.charts.BAR, [{ name: "件数", labels: cats.slice().reverse(), values: vals.slice().reverse() }], {
-    x: M - 0.1, y: 1.6, w: 8.4, h: 5.4, barDir: "bar", barGapWidthPct: 45,
-    chartColors: vals.slice().reverse().map(v => v >= 27 ? K.coral : K.pink), varyColors: true,
-    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: K.ink, dataLabelFontFace: "+mn-lt",
-    catAxisLabelColor: K.ink, catAxisLabelFontSize: 13, catAxisLabelFontFace: "+mn-lt", catAxisLineShow: false,
-    valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, valAxisMaxVal: 36,
+  title(s, "いちばん多かった「初めて」は「食」（32件）");
+  const foods = ["初めてマンゴーを食べた", "手でご飯を食べた", "甘いお米を食べた", "草とご飯を食べた", "大きい箱のアイスを2人で食べた", "朝ごはんが5日間同じだった",
+    "チョコボールを作った", "お昼ご飯にラーメンを作った", "ロティーにお茶をつけて食べた", "シチューを作った", "フィジーでたこ焼きをした",
+    "インドのお菓子は甘い・辛いが極端", "ケーキは日本よりおいしい", "床に座ってご飯を食べた", "初めてパパイヤを食べた", "手が黄色になるまでカレーを食べた",
+    "ココナッツの身を初めて食べた", "インド系の人はフォークが苦手", "ティータイムが1日2回", "冷たいご飯を食べた", "粉を溶かすジュースを飲んだ",
+    "知らない国のおやつも平気になった", "フォークより手で食べるほうが簡単", "ロティーとお茶だけの日もあった", "インド系の人は片手でご飯を食べる",
+    "ご飯とおかずを手で混ぜて食べる", "インド系の人は熱いものが得意", "お箸をほとんど使わない", "ラーメンをスプーンで食べた", "グリーンカレーが3日連続",
+    "飼っていた羊が解体され，食卓に出てきた", "ディワリの夜ご飯は甘いお菓子だけ"];
+  const hot = new Set(["手でご飯を食べた", "手が黄色になるまでカレーを食べた", "フォークより手で食べるほうが簡単", "飼っていた羊が解体され，食卓に出てきた"]);
+  const fcw = (W - 2 * M - 0.8) / 3, per = [11, 11, 10];
+  let k0 = 0;
+  per.forEach((n, c) => {
+    const part = foods.slice(k0, k0 + n);
+    T(s, part.map((t, k) => ({ text: t, options: { bullet: { code: "25CF" }, breakLine: k < part.length - 1, color: hot.has(t) ? K.coral : K.ink, bold: hot.has(t) } })),
+      { x: M + c * (fcw + 0.4), y: 1.65, w: fcw, h: 5.0, fontSize: 14, paraSpaceAfter: 6, lineSpacingMultiple: 1.15 });
+    k0 += n;
   });
-  T(s, "約4割", { x: 9.6, y: 2.3, w: 3, h: 0.9, fontSize: 44, bold: true, color: K.coral });
-  T(s, "「食」と「生活環境」で59件。手で食べるカレー，冷たい水のシャワー，停電や断水など，毎日の暮らしの中の「初めて」がいちばん多かった。", { x: 9.6, y: 3.3, w: 2.95, h: 2.8, fontSize: 15, color: K.soft, lineSpacingMultiple: 1.45 });
-  s.addNotes("144項目を種類ごとに分けると，食が32件，生活環境が27件で，この2つで全体の約4割になります。");
+  T(s, "144項目のうち32件が「食」。ピンクの文字は特に心に残っていること。", { x: M, y: 6.75, w: W - 2 * M, h: 0.4, fontSize: 13, color: K.soft });
+  s.addNotes("フィジーで初めて経験したことの中で，いちばん多かったのは「食」で，32件ありました。初めて食べたマンゴーやパパイヤ，手でご飯を食べること，ロティーにお茶をつけて食べることなどです。最初は手で食べることに戸惑いましたが，手が黄色になるまでカレーを食べるうちに，最後は「フォークより手のほうが簡単」と思えるようになりました。ホストファミリーが飼っていた羊が目の前で解体されて食卓に出てきたときは怖かったですが，食べてみると美味しかったです。");
 
   // 6 ケレケレ
   s = mk("フィジー");
