@@ -143,28 +143,6 @@ function cards3(s, items, y, h, dark = false) {
     { x: M + 0.4, y: 5.85, w: W - 2 * M - 0.8, h: 0.95, fontSize: 18, valign: "middle" });
   s.addNotes("フィジーには「ケレケレ」という文化があります。ケレケレはフィジー語で「お願い」という意味で，家族や仲間に頼まれたら，持っている物を分け合うのが当たり前という習慣です。私も2021年7月ごろ，ホストファミリーに体重計を使われていたことがありましたが，嫌な気持ちにはならず，必要なものを共有する心だと感じました。「世界でいちばん幸せな国」と言われるフィジーで，物をみんなで分け合う姿から，本当の幸せとは何かを考えるようになりました。");
 
-  // 8c フィジーの英語
-  s = mk("フィジー", K.bg2);
-  eyebrow(s, "フィジーの英語"); title(s, "英語に，フィジー語やヒンディー語がまざる");
-  const fw = [["Bula!", "ブラ", "こんにちは／元気？", K.pink], ["Vinaka", "ビナカ", "ありがとう", K.mint], ["Io", "イオ", "はい", K.lav],
-              ["Moce", "モゼ", "さようなら", K.peach], ["Isa", "イサ", "残念！／さみしい", K.pink], ["Kerekere", "ケレケレ", "お願い", K.mint]];
-  const cw = 2.3, ch = 1.85, cg = 0.25;
-  fw.forEach(([w_, yomi, mean, c], i) => {
-    const x = M + (i % 3) * (cw + cg), y = 2.15 + Math.floor(i / 3) * (ch + cg);
-    card(s, x, y, cw, ch, { fill: { color: K.cream }, line: { color: c, width: 3 } });
-    T(s, w_, { x: x + 0.25, y: y + 0.25, w: cw - 0.5, h: 0.55, fontSize: 24, bold: true, color: K.coral, fontFace: "Arial" });
-    T(s, yomi, { x: x + 0.25, y: y + 0.8, w: cw - 0.5, h: 0.35, fontSize: 13, color: K.soft });
-    T(s, mean, { x: x + 0.25, y: y + 1.15, w: cw - 0.5, h: 0.5, fontSize: 16, bold: true });
-  });
-  const rx = M + 3 * (cw + cg) + 0.15, rw = W - M - rx;
-  card(s, rx, 2.15, rw, 2 * ch + cg);
-  pill(s, "フィジー語の読み方", rx + 0.35, 2.45, 2.4, K.lav);
-  T(s, [{ text: "d → 「ンド」", options: { breakLine: true } }, { text: "b → 「ンブ」", options: { breakLine: true } }, { text: "c → 「ズ」（thの音）", options: { breakLine: true } }, { text: "q → 「ンガ」" }],
-    { x: rx + 0.35, y: 3.05, w: rw - 0.7, h: 1.7, fontSize: 17, bold: true, lineSpacingMultiple: 1.45 });
-  T(s, "例：空港のある町 Nadi は「ナンディ」。2つの音を合わせて読むのが面白い！", { x: rx + 0.35, y: 4.85, w: rw - 0.7, h: 1.0, fontSize: 14, color: K.soft, lineSpacingMultiple: 1.4 });
-  T(s, "公用語は英語・フィジー語・ヒンディー語。インド系のホストファミリーの家では，ヒンディー語も覚えた。", { x: M, y: 6.35, w: W - 2 * M, h: 0.45, fontSize: 14, color: K.soft });
-  s.addNotes("フィジーでは英語が使われていますが，会話の中にフィジー語やヒンディー語がよくまざります。会うとまず「ブラ！」，ありがとうは「ビナカ」です。フィジー語は読み方にルールがあって，dは「ンド」，bは「ンブ」のように2つの音を合わせて読みます。空港のある町Nadiも「ナンディ」と読みます。私はインド系のホストファミリーと暮らしていたので，ヒンディー語も覚えました。");
-
   // 9 変わりにくい違い
   s = mk("フィジー");
   eyebrow(s, "楽しさに変わりにくかった違い"); title(s, "すべての違いを楽しめたわけではない");
