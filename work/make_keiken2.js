@@ -21,8 +21,9 @@ pres.title = "私の海外経験　フィジーとベトナム";
 
 const W = 13.333, M = 0.8;
 const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, fontFace: FONT, color: K.ink, margin: 0, valign: "top" }, o));
-const block = (s, x, y, w, h, color) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color }, line: { color, width: 0 } });
-const circ = (s, x, y, d, color) => s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color }, line: { color, width: 0 } });
+let NID = 0;
+const block = (s, x, y, w, h, color) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { objectName: "deco" + (++NID), x, y, w, h, rectRadius: 0.12, fill: { color }, line: { color, width: 0 } });
+const circ = (s, x, y, d, color) => s.addShape(pres.shapes.OVAL, { objectName: "deco" + (++NID), x, y, w: d, h: d, fill: { color }, line: { color, width: 0 } });
 const title = (s, text, color = K.ink) => T(s, text, { x: M, y: 0.6, w: W - 2 * M, h: 0.8, fontSize: 32, bold: true, color, valign: "middle" });
 const mk = (sec, bg = K.bg) => { const s = pres.addSlide({ sectionTitle: sec }); s.background = { color: bg }; return s; };
 // 3列（枠なし）
@@ -45,7 +46,6 @@ function cols3(s, items, y, o = {}) {
   T(s, "海外経験の発表", { x: M, y: 1.0, w: 6, h: 0.4, fontSize: 18, color: K.soft });
   T(s, [{ text: "私の海外経験", options: { breakLine: true } }, { text: "フィジーとベトナム", options: { color: K.coral } }],
     { x: M, y: 1.7, w: 10, h: 2.4, fontSize: 56, bold: true, lineSpacingMultiple: 1.15, valign: "middle" });
-  T(s, "「慣れる」から「楽しむ」へ", { x: M, y: 4.2, w: 8, h: 0.5, fontSize: 22, color: K.soft });
   T(s, "福井　心愛", { x: M, y: 5.8, w: 5, h: 0.5, fontSize: 22, bold: true });
   T(s, "文教大学 国際学部 国際観光学科", { x: M, y: 6.3, w: 6, h: 0.4, fontSize: 14, color: K.soft });
   s.addNotes("今日は，私のフィジーとベトナムでの留学経験についてお話しします。");
@@ -66,7 +66,7 @@ function cols3(s, items, y, o = {}) {
   // 3 3か国（タイムライン）
   s = mk("はじめに");
   title(s, "3つの国で暮らしてきました");
-  s.addShape(pres.shapes.LINE, { x: M, y: 2.9, w: W - 2 * M, h: 0, line: { color: K.pink, width: 3 } });
+  s.addShape(pres.shapes.LINE, { objectName: "deco" + (++NID), x: M, y: 2.9, w: W - 2 * M, h: 0, line: { color: K.pink, width: 3 } });
   const cs = [["2014〜2015年", "カンボジア", "小学生のとき，両親の仕事で約1年。プノンペン日本人学校の一期生。"],
     ["2019〜2021年", "フィジー", "高校留学で約2年6か月。インド系のホストファミリーと暮らした。コロナ禍も経験。"],
     ["2023年", "ベトナム", "大学2年のとき，協定校のFPT大学に約3か月。一人暮らしで自炊。"]];
@@ -163,7 +163,7 @@ function cols3(s, items, y, o = {}) {
     ["12月11日", "帰国。寂しさと「やりきった」気持ち。フィジーでの後悔を晴らせた"]];
   tl.forEach(([d, what], i) => {
     const y = 1.75 + i * 0.85;
-    if (i > 0) s.addShape(pres.shapes.LINE, { x: M, y: y - 0.06, w: W - 2 * M, h: 0, line: { color: K.pinkL, width: 1.5 } });
+    if (i > 0) s.addShape(pres.shapes.LINE, { objectName: "deco" + (++NID), x: M, y: y - 0.06, w: W - 2 * M, h: 0, line: { color: K.pinkL, width: 1.5 } });
     T(s, d, { x: M, y, w: 1.6, h: 0.7, fontSize: 18, bold: true, color: K.coral, valign: "middle" });
     T(s, what, { x: M + 1.8, y, w: W - 2 * M - 1.8, h: 0.7, fontSize: 18, valign: "middle" });
   });
@@ -215,12 +215,11 @@ function cols3(s, items, y, o = {}) {
   T(s, [{ text: "異文化を楽しめるかどうかは，", options: { breakLine: true } }, { text: "性格や運ではなく，", options: { breakLine: true } },
         { text: "意識と小さな行動", options: { color: K.pink } }, { text: "で変えていける。" }],
     { x: M, y: 1.6, w: 11.5, h: 3.0, fontSize: 40, bold: true, color: K.cream, lineSpacingMultiple: 1.3, valign: "middle" });
-  T(s, "慣れることはゴールじゃない。その先に，違いを自分から楽しむ段階がある。\nこれは，日本の毎日の中での「常識の違い」にも使えると思う。", { x: M, y: 4.9, w: 11.5, h: 1.4, fontSize: 19, color: K.plumSoft, lineSpacingMultiple: 1.5 });
+  T(s, "この考え方は，日本の毎日の中での「常識の違い」にも使えると思う。", { x: M, y: 4.9, w: 11.5, h: 1.4, fontSize: 19, color: K.plumSoft, lineSpacingMultiple: 1.5 });
   s.addNotes("私がいちばん伝えたいのは，異文化を楽しめるかどうかは，性格や運だけで決まるものではなく，自分の意識と小さな行動で変えていけるということです。つらい出来事そのものを好きになる必要はありません。でも，そこから何を学び，次にどう生かすかを自分で選ぶことで，どんな経験も意味のあるものに変えていけると考えています。");
 
   // 15 おわり
   s = mk("まとめ");
-  circ(s, 10.0, 2.2, 4.6, K.pinkL);
   T(s, "ありがとうございました", { x: M, y: 2.3, w: 10, h: 1.4, fontSize: 52, bold: true, valign: "middle" });
   T(s, "福井　心愛", { x: M, y: 4.1, w: 6, h: 0.5, fontSize: 22, color: K.soft });
   s.addNotes("ご清聴ありがとうございました。質問があれば，ぜひ聞いてください。");
