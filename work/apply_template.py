@@ -179,7 +179,7 @@ TB = ''.join([
     para(run('福井　心愛', sz=24), jc='center', before=200, snap=False),
     para(run('文教大学国際学部国際観光学科生田ゼミナール'), jc='center', snap=False),
     para(run('From Cross-Cultural Adaptation to Cross-Cultural Enjoyment: The Transformation of Awareness Through Study Abroad in Fiji and Vietnam', b=True, sz=24), jc='center', before=300, snap=False),
-    para(run('Fukui KOKOA', sz=24), jc='center', before=200, snap=False),
+    para(run('Fukui Kokoa', sz=24), jc='center', before=200, snap=False),
     para(run('Ikuta Seminar, Department of International Tourism,', i=True, sz=24), jc='center', snap=False),
     para(run('Faculty of International Studies', i=True, sz=24), jc='center', snap=False, after=200, border='bottom'),
     para(run('Abstract', b=True, sz=24), before=200, snap=False),
