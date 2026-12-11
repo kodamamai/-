@@ -31,8 +31,8 @@ info = ["文教大学国際学部国際観光学科",
         "学籍番号 / Student ID Number: C2w51108",
         "専門ゼミナール: 生田祐子教授",
         "Academic Supervisor: Professor Yuko IKUTA",
-        "提出日:　　　　年　　月　　日",
-        "Date Submitted:"]
+        "提出日: 2026 年 12 月 25 日",
+        "Date Submitted: December 25, 2026"]
 for i, t in enumerate(info):
     para(t, 21, before=(2800 if i == 0 else 0), line=330)
 d.save(out)
