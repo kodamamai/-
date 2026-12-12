@@ -7,7 +7,7 @@ from docx.oxml.ns import qn
 src, out = sys.argv[1], sys.argv[2]
 blocks = [b.strip().split('\n', 1) for b in open(src, encoding='utf-8').read().strip().split('\n\n')]
 titles = ["表紙", "自己紹介：3つの国で暮らしてきました", "なぜフィジーに行ったの？", "フィジーは英語が公用語", "フィジーの学校",
-          "ベトナム：FPT大学ってどんな大学？", "FPT大学の授業", "FPT大学で，どうやって英語を学んだ？", "写真で見る，2つの国", "私が英語を身につけた，たった一つの事実"]
+          "ベトナム：FPT大学ってどんな大学？", "FPT大学の授業", "FPT大学で、どうやって英語を学んだ？", "写真で見る、2つの国", "私が英語を身につけた、たった一つの事実"]
 d = Document()
 sec = d.sections[0]; sec.page_height = Cm(29.7); sec.page_width = Cm(21.0)
 for m in ('top_margin', 'bottom_margin', 'left_margin', 'right_margin'): setattr(sec, m, Cm(2.5))
