@@ -17,7 +17,7 @@ const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
 pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
 pres.author = "福井 心愛";
-pres.title = "フィジーとベトナムで英語を身につけた話";
+pres.title = "フィジーとベトナムでの留学経験からの英語学習";
 
 const W = 13.333, M = 0.8;
 let TID = 0;
@@ -64,11 +64,11 @@ const notes = (s, en) => { s.addNotes(en); SCRIPT.push(en); };
   s = mk("はじめに");
   circ(s, 9.7, 1.0, 5.4, K.pinkL);
   T(s, "Global English", { x: M, y: 1.0, w: 6, h: 0.5, fontSize: 18, bold: true, color: K.coral, fontFace: "Arial" });
-  T(s, [{ text: "フィジー", options: { color: K.coral } }, { text: "と" }, { text: "ベトナム", options: { color: K.coral } }, { text: "で", options: { breakLine: true } }, { text: "英語を身につけた話" }],
+  T(s, [{ text: "フィジー", options: { color: K.coral } }, { text: "と" }, { text: "ベトナム", options: { color: K.coral } }, { text: "での", options: { breakLine: true } }, { text: "留学経験からの英語学習" }],
     { x: M, y: 1.7, w: 9.5, h: 2.6, fontSize: 48, bold: true, lineSpacingMultiple: 1.25, valign: "middle" });
   T(s, [{ text: "福井　心愛", options: { bold: true, fontSize: 22, breakLine: true } }, { text: "文教大学 国際学部 国際観光学科", options: { fontSize: 15, color: K.soft } }],
     { x: M, y: 5.3, w: 8, h: 1.1, valign: "top" });
-  notes(s, "Hello everyone. My name is Kokoa Fukui. Today, I'd like to talk about how I learned English in two countries: Fiji and Vietnam.");
+  notes(s, "Hello everyone. My name is Kokoa Fukui. Today, I'd like to talk about my English learning through my study abroad experiences in Fiji and Vietnam.");
 
   // 2 自己紹介
   s = mk("はじめに");
