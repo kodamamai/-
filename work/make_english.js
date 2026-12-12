@@ -10,7 +10,7 @@ const THEME = {
     accent1: "C9466A", accent2: "F4C6D2", accent3: "CFE9DF", accent4: "FFE0CC",
     accent5: "E4DDF5", accent6: "7A6670", hlink: "C9466A", folHlink: "5E4252" },
 };
-const K = { bg: "FFF8F9", ink: "3F2A33", soft: "6E5A63", plum: "5E4252", coral: "C9466A",
+const K = { bg: "FFF8F9", ink: "3F2A33", soft: "54404A", plum: "5E4252", coral: "C9466A",
   pinkL: "FBE3EA", pink: "F4C6D2", mintL: "E3F3EC", peach: "FFE0CC", cream: "FFFFFF", plumSoft: "EBD9E1" };
 
 const pres = new pptxgen();
@@ -44,14 +44,14 @@ function cols3(s, items, y, o = {}) {
     let yy = y;
     if (it.num) { T(s, it.num, { x, y: yy, w: 1, h: 0.9, fontSize: 48, bold: true, color: o.accent || K.coral }); yy += 0.95; }
     T(s, it.h, { x, y: yy, w, h: it.hh || 0.5, fontSize: 21, bold: true, color: o.accent || K.coral }); yy += (it.hh || 0.5) + 0.15;
-    T(s, it.b, { x, y: yy, w, h: 2.4, fontSize: 17, color: o.text || K.ink, lineSpacingMultiple: 1.45 });
+    T(s, it.b, { x, y: yy, w, h: 2.4, fontSize: 19, color: o.text || K.ink, lineSpacingMultiple: 1.45 });
   });
 }
 
 // 写真を入れる枠（あとで写真に差し替える）
 const photo = (s, x, y, w, h, label) => {
   block(s, x, y, w, h, K.plumSoft);
-  T(s, [{ text: "写真", options: { fontSize: 22, bold: true, color: K.plum, breakLine: true } }, { text: label, options: { fontSize: 13, color: K.soft } }],
+  T(s, [{ text: "写真", options: { fontSize: 22, bold: true, color: K.plum, breakLine: true } }, { text: label, options: { fontSize: 15, color: K.soft } }],
     { x, y, w, h, align: "center", valign: "middle" });
 };
 const SCRIPT = [];
@@ -83,7 +83,7 @@ const notes = (s, en) => { s.addNotes(en); SCRIPT.push(en); };
     T(s, y_, { x, y: 2.25, w: cw, h: 0.45, fontSize: 17, bold: true, color: K.coral });
     circ(s, x, 2.77, 0.26, K.coral);
     T(s, c, { x, y: 3.35, w: cw, h: 0.7, fontSize: 30, bold: true });
-    T(s, d, { x, y: 4.15, w: cw - 0.2, h: 2.0, fontSize: 17, color: K.soft, lineSpacingMultiple: 1.45 });
+    T(s, d, { x, y: 4.15, w: cw - 0.1, h: 2.3, fontSize: 19, color: K.soft, lineSpacingMultiple: 1.4 });
   });
   notes(s, "First, let me introduce myself. I'm a student in the Department of International Tourism Management at Bunkyo University. I'm very curious, and I love trying new things. I have lived in three countries. When I was in elementary school, I lived in Cambodia for about one year because of my family. In high school, I studied in Fiji for about two and a half years. And in my second year of university, I studied at FPT University in Vietnam for about three months.");
 
@@ -95,7 +95,7 @@ const notes = (s, en) => { s.addNotes(en); SCRIPT.push(en); };
    ["理由", "フィジーは「世界でいちばん幸せな国」と言われることがある。その「幸せ」とは何かを，自分の目で知りたかった。"]].forEach(([h, b], i) => {
     const y = 1.75 + i * 2.05;
     T(s, h, { x: M, y, w: 6.4, h: 0.5, fontSize: 20, bold: true, color: K.coral });
-    T(s, b, { x: M, y: y + 0.55, w: 6.4, h: 1.4, fontSize: 19, lineSpacingMultiple: 1.45 });
+    T(s, b, { x: M, y: y + 0.55, w: 6.6, h: 1.45, fontSize: 21, lineSpacingMultiple: 1.35 });
   });
   photo(s, 7.9, 1.75, 4.6, 3.45, "フィジーの風景やホストファミリー");
   T(s, [{ text: "→ 高校生で，" }, { text: "約2年6か月", options: { bold: true, color: K.coral } }, { text: "のフィジー留学へ" }], { x: M, y: 5.75, w: W - 2 * M, h: 0.6, fontSize: 21, valign: "middle" });
@@ -110,7 +110,7 @@ const notes = (s, en) => { s.addNotes(en); SCRIPT.push(en); };
     const x = M + i * (lw + 0.4);
     T(s, en, { x, y: 1.9, w: lw, h: 0.75, fontSize: 32, bold: true, color: i === 0 ? "FFE08A" : K.cream, fontFace: "Arial" });
     T(s, ja, { x, y: 2.65, w: lw, h: 0.5, fontSize: 20, bold: true, color: K.cream });
-    T(s, d, { x, y: 3.2, w: lw, h: 0.9, fontSize: 16, color: "D4EEF7" });
+    T(s, d, { x, y: 3.2, w: lw, h: 1.0, fontSize: 20, color: "EAF6FB" });
   });
   T(s, [{ text: "言葉の違う人どうしをつなぐのが英語。", options: { breakLine: true } }, { text: "だから，毎日の生活の中で英語を使い続けることになった。" }],
     { x: M, y: 4.6, w: W - 2 * M, h: 1.4, fontSize: 22, bold: true, color: K.cream, lineSpacingMultiple: 1.4 });
@@ -123,7 +123,7 @@ const notes = (s, en) => { s.addNotes(en); SCRIPT.push(en); };
   const sch = [["毎朝，同じ時間にみんなで歌う", ""], ["先生はとても尊敬されていて，あまり笑わない", ""], ["クラスメイトはとにかく勉強熱心", ""],
     ["クラスメイトの誕生日をみんなでお祝いする", ""], ["学校でパイナップルを切って食べたことも", ""], ["フィジーで初めてTOEICを受けた", ""]];
   T(s, sch.map(([t], k) => ({ text: t, options: { bullet: { code: "25CF" }, breakLine: k < sch.length - 1 } })),
-    { x: M, y: 2.0, w: 6.9, h: 4.0, fontSize: 19, paraSpaceAfter: 8, lineSpacingMultiple: 1.2 });
+    { x: M, y: 2.0, w: 7.0, h: 4.0, fontSize: 21, paraSpaceAfter: 6, lineSpacingMultiple: 1.2 });
   photo(s, 8.0, 1.5, 4.5, 2.1, "学校・制服");
   photo(s, 8.0, 3.9, 4.5, 2.0, "クラスメイトと");
   T(s, "授業も友達との会話も，ぜんぶ英語。", { x: M, y: 6.1, w: W - 2 * M, h: 0.6, fontSize: 21, bold: true, color: K.coral, valign: "middle" });
@@ -136,8 +136,8 @@ const notes = (s, en) => { s.addNotes(en); SCRIPT.push(en); };
   T(s, "Trường Đại học FPT", { x: M, y: 1.65, w: 6.6, h: 0.6, fontSize: 26, bold: true, color: K.coral, fontFace: "Arial" });
   [["できた年", "2006年"], ["つくったのは", "ベトナムの大手IT企業 FPT"], ["キャンパス", "ハノイ，ホーチミン，ダナンなど"], ["私の留学", "2023年8月〜12月（ホーチミン）"]].forEach(([k, v], i) => {
     const y = 2.55 + i * 0.75;
-    T(s, k, { x: M, y, w: 1.9, h: 0.5, fontSize: 17, bold: true, color: K.coral, valign: "middle" });
-    T(s, v, { x: M + 2.0, y, w: 4.8, h: 0.5, fontSize: 18, valign: "middle" });
+    T(s, k, { x: M, y, w: 2.0, h: 0.55, fontSize: 19, bold: true, color: K.coral, valign: "middle" });
+    T(s, v, { x: M + 2.1, y, w: 4.9, h: 0.55, fontSize: 20, valign: "middle" });
   });
   photo(s, 7.9, 1.65, 4.6, 3.45, "FPT大学のキャンパス");
   T(s, "大学の協定校派遣留学として，約3か月通った。", { x: M, y: 5.75, w: W - 2 * M, h: 0.6, fontSize: 20, valign: "middle" });
@@ -161,11 +161,11 @@ const notes = (s, en) => { s.addNotes(en); SCRIPT.push(en); };
   block(s, M, 1.7, hw, 3.7, K.pinkL);
   block(s, M + hw + 0.6, 1.7, hw, 3.7, K.mintL);
   T(s, "最初は大変だった", { x: M + 0.4, y: 1.9, w: hw - 0.8, h: 0.5, fontSize: 21, bold: true, color: K.coral });
-  T(s, ["ほかの留学生の英語がネイティブ並み", "フランス人のアクセントが聞き取れない", "グループで自分の役割がわからない"].map((t, k, a) => ({ text: t, options: { bullet: true, breakLine: k < a.length - 1 } })),
-    { x: M + 0.4, y: 2.55, w: hw - 0.8, h: 2.6, fontSize: 17, paraSpaceAfter: 8, lineSpacingMultiple: 1.2 });
+  T(s, ["留学生の英語がネイティブ並み", "フランス人の英語が聞き取れない", "グループでの役割がわからない"].map((t, k, a) => ({ text: t, options: { bullet: true, breakLine: k < a.length - 1 } })),
+    { x: M + 0.4, y: 2.55, w: hw - 0.7, h: 2.8, fontSize: 20, paraSpaceAfter: 14, lineSpacingMultiple: 1.15 });
   T(s, "だから，こうした", { x: M + hw + 1.0, y: 1.9, w: hw - 0.8, h: 0.5, fontSize: 21, bold: true, color: "2E7D5B" });
-  T(s, ["わからないことは，自分から聞く", "授業のあとは毎回，台湾・フランス・ベトナムの友達とランチ", "毎週のプレゼンで，英語で話す回数を増やす"].map((t, k, a) => ({ text: t, options: { bullet: true, breakLine: k < a.length - 1 } })),
-    { x: M + hw + 1.0, y: 2.55, w: hw - 0.8, h: 2.6, fontSize: 17, paraSpaceAfter: 8, lineSpacingMultiple: 1.2 });
+  T(s, ["わからないことは，自分から聞く", "授業のあとは毎回，友達とランチ", "毎週のプレゼンでたくさん話す"].map((t, k, a) => ({ text: t, options: { bullet: true, breakLine: k < a.length - 1 } })),
+    { x: M + hw + 1.0, y: 2.55, w: hw - 0.7, h: 2.8, fontSize: 20, paraSpaceAfter: 14, lineSpacingMultiple: 1.15 });
   T(s, [{ text: "→ 先生から「積極的な参加」をほめられ，" }, { text: "「英語を話すのが楽しい！」", options: { bold: true, color: K.coral } }, { text: "と思えるように。" }],
     { x: M, y: 5.7, w: W - 2 * M, h: 0.7, fontSize: 20, valign: "middle" });
   notes(s, "But at first, it was hard. The other exchange students spoke English almost like native speakers, and I couldn't understand the French students' accent. In group presentations, I didn't even know what my role was. So I decided one thing: if I don't understand, I ask. I asked my group what I should do, and after class, I always had lunch with my friends from Taiwan, France and Vietnam. Every week's presentation also gave me more chances to speak. Little by little, I got used to it. Near the end, my teacher sent me a message praising my active participation in class, and I realized that speaking English had become fun.");
