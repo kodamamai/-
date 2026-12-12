@@ -119,14 +119,15 @@ const notes = (s, en) => { s.addNotes(en); SCRIPT.push(en); };
   // 5 フィジーの学校
   s = mk("フィジー");
   title(s, "フィジーの学校");
+  T(s, "Jasper Williams High School（ラウトカ）", { x: M, y: 1.4, w: 7.2, h: 0.45, fontSize: 18, bold: true, color: K.coral, fontFace: "Arial" });
   const sch = [["毎朝，同じ時間にみんなで歌う", ""], ["先生はとても尊敬されていて，あまり笑わない", ""], ["クラスメイトはとにかく勉強熱心", ""],
     ["クラスメイトの誕生日をみんなでお祝いする", ""], ["学校でパイナップルを切って食べたことも", ""], ["フィジーで初めてTOEICを受けた", ""]];
   T(s, sch.map(([t], k) => ({ text: t, options: { bullet: { code: "25CF" }, breakLine: k < sch.length - 1 } })),
-    { x: M, y: 1.7, w: 6.9, h: 4.2, fontSize: 19, paraSpaceAfter: 10, lineSpacingMultiple: 1.2 });
-  photo(s, 8.0, 1.7, 4.5, 2.0, "学校・制服");
+    { x: M, y: 2.0, w: 6.9, h: 4.0, fontSize: 19, paraSpaceAfter: 8, lineSpacingMultiple: 1.2 });
+  photo(s, 8.0, 1.5, 4.5, 2.1, "学校・制服");
   photo(s, 8.0, 3.9, 4.5, 2.0, "クラスメイトと");
   T(s, "授業も友達との会話も，ぜんぶ英語。", { x: M, y: 6.1, w: W - 2 * M, h: 0.6, fontSize: 21, bold: true, color: K.coral, valign: "middle" });
-  notes(s, "Let me tell you about my school in Fiji. I went to a local high school. Every morning, all the students sang together at the same time. Teachers were very respected, and they didn't smile much in class. My classmates studied really hard. But school was also fun. We celebrated our classmates' birthdays together, and once we even cut and ate pineapples at school. I also took the TOEIC test for the first time in Fiji. Classes and conversations with friends were all in English.");
+  notes(s, "Let me tell you about my school in Fiji. I went to Jasper Williams High School, a local high school in Lautoka. Every morning, all the students sang together at the same time. Teachers were very respected, and they didn't smile much in class. My classmates studied really hard. But school was also fun. We celebrated our classmates' birthdays together, and once we even cut and ate pineapples at school. I also took the TOEIC test for the first time in Fiji. Classes and conversations with friends were all in English.");
 
   pres.addSection({ title: "ベトナム" });
   // 6 FPT大学
